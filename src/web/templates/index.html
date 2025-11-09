@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>機関投資家手口分析ダッシュボード</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .signal-card {
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .signal-buy {
+            border-left: 5px solid #28a745;
+        }
+        .signal-sell {
+            border-left: 5px solid #dc3545;
+        }
+        .signal-neutral {
+            border-left: 5px solid #ffc107;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        .disclaimer {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">機関投資家手口分析ダッシュボード</span>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- シグナルカード -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div id="signal-card" class="card signal-card signal-neutral">
+                    <div class="card-body">
+                        <h5 class="card-title">最新シグナル</h5>
+                        <div id="signal-content">
+                            <p class="text-muted">データ読み込み中...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 指標カード -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">海外投資家ネットポジション</h6>
+                        <h3 id="foreign-net-position">-</h3>
+                        <p id="foreign-trend" class="mb-0">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">裁定買い残高</h6>
+                        <h3 id="arbitrage-buy-balance">-</h3>
+                        <p id="arbitrage-pressure" class="mb-0">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- チャート -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">投資部門別売買動向（海外投資家）</h5>
+                        <div class="chart-container">
+                            <canvas id="foreignInvestorChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">裁定残高推移</h5>
+                        <div class="chart-container">
+                            <canvas id="arbitrageChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 免責事項 -->
+        <div class="disclaimer">
+            <h6>免責事項</h6>
+            <p class="mb-0">
+                本アプリケーションの分析結果は参考情報であり、投資助言ではありません。
+                投資による損失について、開発者は一切の責任を負いません。
+                実際の投資判断は、ご自身の責任で行ってください。
+            </p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- アプリケーションロジック -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

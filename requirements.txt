@@ -1,0 +1,42 @@
+# Web Framework
+Flask==3.0.0
+Flask-CORS==4.0.0
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Web Scraping
+requests==2.31.0
+beautifulsoup4==4.12.2
+lxml==5.0.0
+
+# Database
+SQLAlchemy==2.0.23
+
+# Date/Time Handling
+python-dateutil==2.8.2
+
+# Excel File Handling (for JPX data)
+openpyxl==3.1.2
+xlrd==2.0.1
+
+# Data Validation
+pydantic==2.5.3
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Code Quality
+flake8==6.1.0
+black==23.12.1
+
+# Scheduling (for automated data collection)
+schedule==1.2.0
+
+# Utilities
+pytz==2023.3
