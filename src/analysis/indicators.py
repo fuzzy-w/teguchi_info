@@ -21,6 +21,19 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 
+def to_python_type(value):
+    """NumPy/Pandas型をPythonネイティブ型に変換"""
+    if pd.isna(value):
+        return None
+    if isinstance(value, (np.integer, np.int64, np.int32)):
+        return int(value)
+    if isinstance(value, (np.floating, np.float64, np.float32)):
+        return float(value)
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    return value
+
+
 class MarketIndicators:
     """市場指標計算クラス"""
 
@@ -134,10 +147,10 @@ class MarketIndicators:
 
         return {
             "status": "success",
-            "latest_net_position": round(latest_net, 2),
+            "latest_net_position": float(round(latest_net, 2)),
             "trend": trend,
-            "consecutive_weeks": consecutive_weeks,
-            "moving_average_4w": round(df["ma_4w"].iloc[-1] / 100, 2) if not df.empty else 0,
+            "consecutive_weeks": to_python_type(consecutive_weeks),
+            "moving_average_4w": float(round(df["ma_4w"].iloc[-1] / 100, 2)) if not df.empty else 0,
             "last_update": str(latest["date"]),
         }
 
@@ -174,11 +187,11 @@ class MarketIndicators:
 
         return {
             "status": "success",
-            "arbitrage_buy_balance": round(buy_balance, 3),
-            "arbitrage_sell_balance": round(sell_balance, 3),
+            "arbitrage_buy_balance": float(round(buy_balance, 3)),
+            "arbitrage_sell_balance": float(round(sell_balance, 3)),
             "buy_pressure_level": buy_pressure,
-            "buy_change_from_prev_week": round(buy_change, 3),
-            "sell_change_from_prev_week": round(sell_change, 3),
+            "buy_change_from_prev_week": float(round(buy_change, 3)),
+            "sell_change_from_prev_week": float(round(sell_change, 3)),
             "last_update": str(latest["date"]),
         }
 
@@ -211,7 +224,7 @@ class MarketIndicators:
         else:
             foreign_score = foreign_net / threshold
 
-        breakdown["foreign_investor_score"] = round(foreign_score, 2)
+        breakdown["foreign_investor_score"] = float(round(foreign_score, 2))
         score += foreign_score
 
         # 裁定残高スコア (-3 ~ +3)
@@ -226,7 +239,7 @@ class MarketIndicators:
         else:
             arbitrage_score = 1
 
-        breakdown["arbitrage_score"] = arbitrage_score
+        breakdown["arbitrage_score"] = int(arbitrage_score)
         score += arbitrage_score
 
         # 連続性ボーナス (-2 ~ +2)
@@ -236,7 +249,7 @@ class MarketIndicators:
         else:
             consecutive_bonus = 0
 
-        breakdown["consecutive_bonus"] = consecutive_bonus
+        breakdown["consecutive_bonus"] = to_python_type(consecutive_bonus)
         score += consecutive_bonus
 
         # 総合判定
@@ -253,7 +266,7 @@ class MarketIndicators:
 
         return {
             "status": "success",
-            "composite_score": round(score, 2),
+            "composite_score": float(round(score, 2)),
             "judgment": judgment,
             "breakdown": breakdown,
             "foreign_trend": foreign_trend,

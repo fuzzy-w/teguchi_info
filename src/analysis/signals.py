@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from datetime import datetime
 import logging
+import numpy as np
 
 project_root = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(project_root))
@@ -17,6 +18,21 @@ from src.analysis.indicators import MarketIndicators
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+
+def convert_to_native_types(obj):
+    """NumPy型をPythonネイティブ型に変換"""
+    if isinstance(obj, np.integer):
+        return int(obj)
+    elif isinstance(obj, np.floating):
+        return float(obj)
+    elif isinstance(obj, np.ndarray):
+        return obj.tolist()
+    elif isinstance(obj, dict):
+        return {key: convert_to_native_types(value) for key, value in obj.items()}
+    elif isinstance(obj, list):
+        return [convert_to_native_types(item) for item in obj]
+    return obj
 
 
 class SignalGenerator:
@@ -82,7 +98,8 @@ class SignalGenerator:
         # データベースに保存
         self._save_signal(signal, composite)
 
-        return signal
+        # NumPy型をPythonネイティブ型に変換してから返す
+        return convert_to_native_types(signal)
 
     def _generate_message(self, composite):
         """
